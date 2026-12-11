@@ -7,7 +7,7 @@ COPY dashboard/web/ ./
 RUN npm run build
 
 # Stage 2: Build backend
-FROM golang:1.26.12-bookworm AS backend
+FROM golang:1.27.4-bookworm AS backend
 WORKDIR /app
 COPY dashboard/go.mod dashboard/go.sum ./
 RUN go mod download
