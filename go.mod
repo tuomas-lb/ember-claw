@@ -6,7 +6,7 @@ toolchain go1.26.12
 
 require (
 	github.com/chzyer/readline v1.5.1
-	github.com/fatih/color v1.18.0
+	github.com/fatih/color v1.19.0
 	github.com/google/uuid v1.6.0
 	github.com/olekukonko/tablewriter v1.1.3
 	github.com/rs/zerolog v1.34.0
