@@ -1,5 +1,5 @@
 # Stage 1: Build frontend
-FROM node:22-slim AS frontend
+FROM node:25-slim AS frontend
 WORKDIR /app/web
 COPY dashboard/web/package*.json ./
 RUN npm ci
