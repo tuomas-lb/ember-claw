@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.25"
+          go-version-file: go.mod
 
       - name: Build
         run: go build ./...
@@ -24,3 +24,49 @@ jobs:
 
       - name: Test
         run: go test ./... -race -count=1
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/web/package-lock.json
+
+      - name: Build web UI
+        working-directory: dashboard/web
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: dashboard/go.mod
+          cache-dependency-path: dashboard/go.sum
+
+      - name: Build, vet and test backend
+        working-directory: dashboard
+        run: |
+          go build ./...
+          go vet ./...
+          go test ./... -count=1
+
+  gmail-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/gmail-mcp/package-lock.json
+
+      - name: Install and build
+        working-directory: tools/gmail-mcp
+        run: |
+          npm ci
+          npm run build
