@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
-    "imapflow": "^1.0.171"
+    "imapflow": "^2.12.2"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
