@@ -8,4 +8,4 @@ package main
 // under the same `whatsapp_native` build tag the Dockerfile passes. This also
 // makes a tagged build fail loudly if the whatsmeow deps are missing from
 // go.mod, rather than silently producing a WhatsApp-less binary.
-import _ "github.com/sipeed/picoclaw/pkg/channels/whatsapp_native"
+import _ "github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/channels/whatsapp_native"

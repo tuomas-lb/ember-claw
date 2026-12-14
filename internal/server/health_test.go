@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sipeed/picoclaw/pkg/health"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/health"
 )
 
 // TestHealthEndpoints verifies PicoClaw's health.Server behavior (GRPC-04).
