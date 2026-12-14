@@ -9,7 +9,7 @@ require (
 	github.com/anthropics/anthropic-sdk-go v1.22.1
 	github.com/caarlos0/env/v11 v11.4.0
 	github.com/chzyer/readline v1.5.1
-	github.com/fatih/color v1.18.0
+	github.com/fatih/color v1.19.0
 	github.com/github/copilot-sdk/go v0.1.23
 	github.com/gomarkdown/markdown v0.0.0-20260724235538-61af6e1e6971
 	github.com/google/uuid v1.6.0
