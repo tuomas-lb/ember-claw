@@ -1,7 +1,7 @@
 package server
 
 import (
-	"github.com/sipeed/picoclaw/pkg/health"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/health"
 )
 
 // StartHealthServer starts the PicoClaw HTTP health server on addr (e.g. "0.0.0.0:8080").

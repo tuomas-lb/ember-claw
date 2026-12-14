@@ -271,7 +271,8 @@ These can be set via `set-secret` using the `PICOCLAW_` env var prefix:
 | `PICOCLAW_AGENTS_DEFAULTS_MAX_TOOL_ITERATIONS` | `200` | Max tool call iterations per message |
 | `PICOCLAW_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE` | `false` | Restrict file/exec operations to workspace dir |
 | `PICOCLAW_AGENTS_DEFAULTS_ALLOW_READ_OUTSIDE_WORKSPACE` | `true` | Allow reading files outside workspace |
-| `PICOCLAW_TOOLS_EXEC_ENABLE_DENY_PATTERNS` | `true` | Block dangerous shell commands |
+| `PICOCLAW_TOOLS_EXEC_ENABLE_DENY_PATTERNS` | `true` | Block dangerous shell commands (incl. `sh -c`, `| sh`, `python -c`, `perl -e`; the generated instance config turns this off) |
+| `PICOCLAW_ANTIGRAVITY_CLIENT_ID` / `PICOCLAW_ANTIGRAVITY_CLIENT_SECRET` | unset | Google OAuth client for refreshing `antigravity` provider tokens (upstream hard-codes these; the vendored copy reads them from env) |
 
 ## Configuring Gmail
 
