@@ -21,11 +21,17 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
 # Stage 2: Runtime with development tools (Debian for glibc compatibility with bun/backlog.md)
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Security: take every fixed Debian package at build time (apt-get upgrade), and
+# install Node.js from NodeSource (current LTS with a current npm) instead of
+# Debian's node 18 / npm 9, whose bundled tar, cross-spawn, glob and
+# brace-expansion carry known high/critical advisories.
+ARG NODE_MAJOR=22
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     ca-certificates \
     tzdata \
     # Core utilities
     curl \
+    gnupg \
     jq \
     wget \
     bash \
@@ -40,13 +46,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-pip \
     python3-venv \
-    # Node.js (via nodesource for recent version)
-    nodejs \
-    npm \
-    && rm -rf /var/lib/apt/lists/*
+    && curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && npm install -g npm@latest \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
 
-# Install Go
-RUN curl -fsSL https://go.dev/dl/go1.26.4.linux-amd64.tar.gz | tar -C /usr/local -xz
+# Install Go (keep in step with the builder stage: an old toolchain in the
+# image is flagged for every stdlib advisory, once per binary under /usr/local/go).
+ARG GO_VERSION=1.26.12
+RUN curl -fsSL https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz | tar -C /usr/local -xz
 
 # Install Bun
 RUN curl -fsSL https://bun.sh/install | bash && \
@@ -111,6 +119,10 @@ RUN curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tm
 
 # Azure CLI
 RUN curl -fsSL https://aka.ms/InstallAzureCLIDeb | bash
+
+# Security: a last upgrade pass picks up fixes for packages the installers above
+# pulled in (playwright --with-deps, the gh and azure-cli apt repositories).
+RUN apt-get update && apt-get upgrade -y && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 # Set up Go environment for picoclaw user
 ENV GOPATH=/home/picoclaw/go
