@@ -3,7 +3,7 @@ package stream
 import (
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/providers"
 )
 
 func TestRecorderBest(t *testing.T) {

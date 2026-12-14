@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/tools"
 )
 
 // NewCreateIssueTool returns a PicoClaw tool for creating Linear issues.

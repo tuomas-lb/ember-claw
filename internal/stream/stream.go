@@ -17,7 +17,7 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/providers"
 )
 
 // Step is one intermediate processing event surfaced to the chat UI.

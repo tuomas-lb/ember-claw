@@ -29,6 +29,7 @@ EmberClaw (`eclaw`) is a Go CLI tool for deploying and managing PicoClaw AI assi
 | `docs/` | Deployment guide, architecture, tool development, **fleet guide** |
 | `dashboard/` | Vendored fleet dashboard: Go (chi + k8s + gRPC) backend serving an embedded React/Vite SPA; own nested go.mod. Built by `images/dashboard/Dockerfile`. |
 | `internal/mtls/` | CA + client-cert (PKCS#12) generation for mTLS-protected interfaces |
+| `internal/third_party/picoclaw/` | Vendored PicoClaw v0.2.3 `pkg/...` (MIT), patched for GO-2026-5867 and GO-2026-5187. Imported instead of `github.com/sipeed/picoclaw`; see its `NOTICE.md` for origin, changes and how to refresh |
 | `internal/stream/` | Provider wrapper + context sink that surfaces the agent's reasoning/tool-call steps live over the gRPC `Chat` stream (dashboard chat "processing" view) |
 | `assets/brand/` | Logo and brand assets |
 
@@ -81,7 +82,7 @@ Generated config.json sets container-optimized defaults:
 - `restrict_to_workspace: false`
 - `allow_read_outside_workspace: true`
 - `max_tool_iterations: 200` (PicoClaw default is 20; container coding/fleet bots need more or they hit "no response to give")
-- `enable_deny_patterns: false` (safety guard off in container)
+- `enable_deny_patterns: false` (safety guard off in container). When the guard is on, the vendored ExecTool also blocks shell/interpreter inline code (`sh -c`, `| /bin/sh`, `python -c`, `perl -e`, ...), see `internal/third_party/picoclaw/NOTICE.md`
 - `allow_remote: true`
 
 ### Providers
