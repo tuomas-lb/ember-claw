@@ -19,7 +19,9 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     go build -ldflags="-w -s" -o /eclaw ./cmd/eclaw
 
 # Stage 2: Runtime with development tools (Debian for glibc compatibility with bun/backlog.md)
-FROM debian:bookworm-slim
+# Debian 13 (trixie): bookworm is in LTS and leaves several critical library
+# advisories unfixed (glib, sqlite, zlib); trixie also brings Python 3.13.
+FROM debian:trixie-slim
 
 # Security: take every fixed Debian package at build time (apt-get upgrade), and
 # install Node.js from NodeSource (current LTS with a current npm) instead of
