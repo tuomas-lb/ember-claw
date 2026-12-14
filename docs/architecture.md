@@ -12,6 +12,9 @@ Ember-Claw is a deployment toolkit with three components:
 
 ### PicoClaw as Library, Not Subprocess
 
+PicoClaw is vendored at `internal/third_party/picoclaw` (upstream v0.2.3, MIT), not pulled as the `github.com/sipeed/picoclaw` module, because upstream has no fix for GO-2026-5867 (ExecTool denylist bypass) or GO-2026-5187 (Web Launcher command injection). Only the `pkg/...` packages the sidecar builds are copied; `NOTICE.md` there lists the upstream commit and every local change.
+
+
 PicoClaw's interactive CLI mode uses `readline` with terminal escape codes, making stdin/stdout parsing fragile. Instead, the sidecar imports PicoClaw's `pkg/agent` package and calls `AgentLoop.ProcessDirect(ctx, message, sessionKey)`, which returns a clean string response. This is the same API PicoClaw's own gateway mode uses internally.
 
 ### Single Container, Not Two-Container Sidecar

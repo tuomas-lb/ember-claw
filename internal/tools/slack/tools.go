@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/tuomas-lb/ember-claw/internal/third_party/picoclaw/pkg/tools"
 )
 
 // NewSendMessageTool returns a PicoClaw tool for sending Slack messages.
