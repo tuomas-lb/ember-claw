@@ -25,6 +25,10 @@ interface GmailConfig {
 // Config loading
 // ---------------------------------------------------------------------------
 
+function toIso(d: Date | string | undefined): string {
+  return d instanceof Date ? d.toISOString() : (d ?? "");
+}
+
 function loadConfig(): GmailConfig {
   const raw = process.env.GMAIL_MCP_CONFIG;
   if (!raw) {
@@ -107,7 +111,7 @@ server.tool(
       for (const folder of list) {
         try {
           const status = await client.status(folder.path, { messages: true });
-          result.push({ path: folder.path, messages: status.messages ?? 0 });
+          result.push({ path: folder.path, messages: status ? status.messages ?? 0 : -1 });
         } catch {
           result.push({ path: folder.path, messages: -1 });
         }
@@ -166,7 +170,7 @@ server.tool(
                 uid: msg.uid,
                 from: msg.envelope?.from?.[0]?.address ?? "",
                 subject: msg.envelope?.subject ?? "",
-                date: msg.envelope?.date?.toISOString() ?? "",
+                date: toIso(msg.envelope?.date),
               });
             }
             return messages;
@@ -258,7 +262,7 @@ server.tool(
           to: envelope?.to?.map((a: { address?: string }) => a.address).join(", ") ?? "",
           cc: envelope?.cc?.map((a: { address?: string }) => a.address).join(", ") ?? "",
           subject: envelope?.subject ?? "",
-          date: envelope?.date?.toISOString() ?? "",
+          date: toIso(envelope?.date),
           body_text: bodyText || undefined,
           body_html: bodyHtml || undefined,
         };
@@ -303,7 +307,7 @@ server.tool(
             uid: msg.uid,
             from: msg.envelope?.from?.[0]?.address ?? "",
             subject: msg.envelope?.subject ?? "",
-            date: msg.envelope?.date?.toISOString() ?? "",
+            date: toIso(msg.envelope?.date),
             flags: Array.from(msg.flags ?? []),
           });
         }
@@ -332,7 +336,7 @@ server.tool(
       try {
         const counts = await withImap(mb, async (client) => {
           const status = await client.status("INBOX", { unseen: true });
-          return [{ mailbox: mb.name, folder: "INBOX", unread: status.unseen ?? 0 }];
+          return [{ mailbox: mb.name, folder: "INBOX", unread: status ? status.unseen ?? 0 : 0 }];
         });
         results.push(...counts);
       } catch (err) {
