@@ -13,11 +13,11 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
-    "imapflow": "^1.0.171"
+    "imapflow": "^2.15.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "typescript": "^5.7.0"
+    "typescript": "^7.0.2"
   },
   "license": "UNLICENSED"
 }
